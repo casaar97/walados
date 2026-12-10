@@ -23,7 +23,11 @@ export default function Chat() {
       if (!token) return;
       const response = await fetch("/api/settings", { headers: { authorization: `Bearer ${token}` } });
       if (!response.ok) return;
-      const settings = await response.json();
+      const settings = (await response.json()) as {
+        provider: string;
+        model: string;
+        providers?: string[];
+      };
       setProvider(settings.provider);
       setModel(settings.model);
       setProviders(settings.providers ?? []);
@@ -59,9 +63,9 @@ export default function Chat() {
         headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
         body: JSON.stringify({ messages: next, provider, model }),
       });
-      const json = await response.json();
+      const json = (await response.json()) as { reply?: string; error?: string };
       if (!response.ok) throw new Error(json.error ?? "error del servidor");
-      setMessages([...next, { role: "assistant", content: json.reply }]);
+      setMessages([...next, { role: "assistant", content: json.reply ?? "" }]);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : String(cause));
     } finally {
