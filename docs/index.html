@@ -6,274 +6,161 @@
 <title>WaladOS — maqueta</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --canvas: #ffffff;
-    --parchment: #f5f5f7;
-    --surface: #ffffff;
-    --ink: #1d1d1f;
-    --ink-80: #333333;
-    --muted: #6e6e73;
-    --hairline: rgba(0, 0, 0, 0.09);
-    --track: #d2d2d7;
-    --blue: #0066cc;
-    --blue-focus: #0071e3;
-    --bubble: #e9e9eb;
-
-    --display: "SF Pro Display", -apple-system, BlinkMacSystemFont, Inter, system-ui, sans-serif;
-    --text: "SF Pro Text", -apple-system, BlinkMacSystemFont, Inter, system-ui, sans-serif;
-
-    --r-sm: 8px;
-    --r-md: 11px;
-    --r-lg: 18px;
-    --r-xl: 28px;
-    --pill: 9999px;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --canvas: #000000;
-      --parchment: #1c1c1e;
-      --surface: #1c1c1e;
-      --ink: #f5f5f7;
-      --ink-80: #e8e8ed;
-      --muted: #86868b;
-      --hairline: rgba(255, 255, 255, 0.12);
-      --track: #3a3a3c;
-      --blue: #2997ff;
-      --blue-focus: #0a84ff;
-      --bubble: #262628;
-    }
+    --bg: #0d0c0b;
+    --frame: #121110;
+    --line: #24211e;
+    --line-soft: #1b1917;
+    --text: #f2efe9;
+    --muted: #8d877e;
+    --dim: #5f5a53;
+    --accent: #c8763f;
   }
 
   * { box-sizing: border-box; }
 
   body {
     margin: 0;
-    background: var(--canvas);
-    color: var(--ink);
-    font-family: var(--text);
-    font-size: 17px;
-    line-height: 1.47;
-    letter-spacing: -0.374px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
   }
 
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 80px 24px 120px; }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 56px 24px 96px; }
 
-  /* Portada */
-  .intro { margin: 0 auto 88px; max-width: 680px; text-align: center; }
-  .eyebrow {
-    font-size: 12px; letter-spacing: -0.12px; text-transform: uppercase;
-    color: var(--muted); margin-bottom: 14px;
-  }
-  h1 {
-    font-family: var(--display);
-    font-size: 56px; font-weight: 600; line-height: 1.07;
-    letter-spacing: -0.28px; margin: 0 0 18px;
-    text-wrap: balance;
-  }
-  .intro p {
-    font-family: var(--display);
-    font-size: 21px; line-height: 1.19; letter-spacing: 0.231px;
-    color: var(--muted); margin: 0;
-    text-wrap: balance;
-  }
-  .intro p strong { color: var(--ink); font-weight: 600; }
+  .intro { margin-bottom: 56px; max-width: 620px; }
+  .kicker { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim); }
+  h1 { font-size: 30px; font-weight: 500; letter-spacing: -0.02em; margin: 10px 0 14px; }
+  .intro p { color: var(--muted); margin: 0; }
 
-  /* Secciones */
-  .shot { margin-bottom: 88px; }
-  .shot > .label {
-    font-size: 12px; letter-spacing: -0.12px; text-transform: uppercase;
-    color: var(--muted); margin: 0 0 14px; padding-left: 2px;
+  .shot { margin-bottom: 56px; }
+  .shot > h2 {
+    font-size: 12px; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--dim); margin: 0 0 12px;
   }
 
-  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-  .phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 
   .frame {
-    background: var(--surface);
-    border: 1px solid var(--hairline);
-    border-radius: var(--r-lg);
+    background: var(--frame);
+    border: 1px solid var(--line);
+    border-radius: 14px;
     overflow: hidden;
   }
 
-  /* Barra global de Apple: 44px, negra, 12px, callada */
   .bar {
-    height: 44px; background: #000;
     display: flex; align-items: center; justify-content: space-between;
-    padding: 0 20px; gap: 24px;
+    padding: 14px 18px; border-bottom: 1px solid var(--line);
   }
-  .mark {
-    font-family: var(--display);
-    font-size: 13px; font-weight: 600; letter-spacing: -0.12px; color: #fff;
-  }
-  .nav { display: flex; gap: 22px; }
-  .nav span {
-    font-size: 12px; letter-spacing: -0.12px; color: rgba(255, 255, 255, 0.72);
-  }
-  .nav .on { color: #fff; }
+  .brand { display: flex; flex-direction: column; gap: 2px; }
+  .brand small { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); }
+  .brand strong { font-size: 15px; font-weight: 500; }
 
-  .body { padding: 40px 34px 34px; }
+  .nav { display: flex; gap: 4px; }
+  .nav span { font-size: 13px; color: var(--muted); padding: 6px 10px; border-radius: 8px; }
+  .nav .on { color: var(--text); background: #1e1c19; }
 
-  .kicker {
-    font-size: 12px; letter-spacing: -0.12px; text-transform: uppercase;
-    color: var(--muted); margin-bottom: 10px;
-  }
-  .hero {
-    font-family: var(--display);
-    font-size: 56px; font-weight: 600; line-height: 1.07;
-    letter-spacing: -0.28px; margin: 0 0 8px;
-    font-variant-numeric: tabular-nums;
-  }
-  .lead {
-    font-family: var(--display);
-    font-size: 21px; line-height: 1.19; letter-spacing: 0.231px;
-    color: var(--muted); margin: 0;
-  }
-  .lead b { color: var(--blue); font-weight: 400; }
+  .body { padding: 28px 22px 26px; }
 
-  .divider { height: 1px; background: var(--hairline); margin: 36px 0 28px; }
+  .month { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); }
+  .total {
+    font-size: 52px; font-weight: 500; letter-spacing: -0.035em;
+    font-variant-numeric: tabular-nums; margin: 8px 0 2px;
+  }
+  .delta { font-size: 13px; color: var(--muted); }
+  .delta em { font-style: normal; color: var(--accent); }
 
-  .section-title {
-    font-family: var(--display);
-    font-size: 24px; font-weight: 600; line-height: 1.16;
-    letter-spacing: 0.196px; margin: 0 0 18px;
+  .rule { height: 1px; background: var(--line-soft); margin: 26px 0; }
+
+  .cat { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 9px 0; }
+  .cat + .cat { border-top: 1px solid var(--line-soft); }
+  .cat .name { font-size: 13px; color: var(--text); }
+  .cat .value { font-size: 13px; font-variant-numeric: tabular-nums; color: var(--muted); }
+  .meter { grid-column: 1 / -1; height: 1px; background: #343029; position: relative; }
+  .meter i { position: absolute; inset: 0 auto 0 0; background: #9a9388; }
+  .meter i.hot { background: var(--accent); }
+
+  .subhead {
+    font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--dim); margin: 0 0 12px;
   }
 
-  .cat { padding: 14px 0; }
-  .cat + .cat { border-top: 1px solid var(--hairline); }
-  .cat .line {
-    display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
-    margin-bottom: 10px;
-  }
-  .cat .name { font-size: 17px; letter-spacing: -0.374px; }
-  .cat .value {
-    font-size: 17px; letter-spacing: -0.374px; color: var(--muted);
-    font-variant-numeric: tabular-nums;
-  }
-  .meter { height: 2px; background: var(--track); border-radius: 2px; overflow: hidden; }
-  .meter i { display: block; height: 2px; background: var(--ink); }
-  .meter i.hot { background: var(--blue); }
-
-  .due {
-    display: flex; justify-content: space-between; gap: 16px;
-    padding: 14px 0; font-size: 17px; letter-spacing: -0.374px;
-  }
-  .due + .due { border-top: 1px solid var(--hairline); }
-  .due span:last-child { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .due { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; font-size: 13px; }
+  .due + .due { border-top: 1px solid var(--line-soft); }
+  .due span:last-child { font-variant-numeric: tabular-nums; color: var(--muted); }
 
   .row {
-    display: grid; grid-template-columns: 68px 1fr auto; gap: 14px;
-    padding: 14px 0; align-items: baseline;
+    display: grid; grid-template-columns: 54px 1fr auto; gap: 12px;
+    padding: 11px 0; font-size: 13px; align-items: baseline;
   }
-  .row + .row { border-top: 1px solid var(--hairline); }
-  .row .date {
-    font-size: 14px; letter-spacing: -0.224px; color: var(--muted);
+  .row + .row { border-top: 1px solid var(--line-soft); }
+  .row .date { color: var(--dim); font-variant-numeric: tabular-nums; }
+  .row .who { color: var(--text); }
+  .row .who small { display: block; font-size: 12px; color: var(--dim); }
+  .row .amount { font-variant-numeric: tabular-nums; }
+
+  .msg { max-width: 84%; padding: 10px 14px; border-radius: 14px; font-size: 13px; margin-bottom: 10px; }
+  .msg.me { margin-left: auto; background: #ece7dc; color: #1a1815; border-bottom-right-radius: 4px; }
+  .msg.bot { background: #1c1a18; border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+  .msg.bot strong { font-weight: 500; }
+  .trace {
+    font-size: 11.5px; color: var(--dim); margin: -4px 0 14px 2px;
     font-variant-numeric: tabular-nums;
   }
-  .row .who { font-size: 17px; letter-spacing: -0.374px; }
-  .row .who small {
-    display: block; font-size: 14px; letter-spacing: -0.224px; color: var(--muted);
-  }
-  .row .amount {
-    font-size: 17px; letter-spacing: -0.374px; font-variant-numeric: tabular-nums;
-  }
-
-  /* Píldora de acción */
-  .pill {
-    display: inline-block; background: var(--blue); color: #fff;
-    border-radius: var(--pill); padding: 8px 16px;
-    font-size: 14px; letter-spacing: -0.224px;
-  }
-  .pill-quiet {
-    display: inline-block; border: 1px solid var(--hairline); color: var(--ink);
-    border-radius: var(--pill); padding: 7px 15px;
-    font-size: 14px; letter-spacing: -0.224px;
-  }
-
-  /* Chat */
-  .chips { display: flex; gap: 8px; margin-bottom: 22px; flex-wrap: wrap; }
-  .chip {
-    border: 1px solid var(--hairline); border-radius: var(--pill);
-    padding: 6px 13px; font-size: 14px; letter-spacing: -0.224px; color: var(--muted);
-  }
-  .msg {
-    max-width: 78%; padding: 10px 15px; border-radius: 20px;
-    font-size: 17px; letter-spacing: -0.374px; line-height: 1.4; margin-bottom: 8px;
-    text-wrap: pretty;
-  }
-  .msg.me { margin-left: auto; background: var(--blue); color: #fff; border-bottom-right-radius: 6px; }
-  .msg.bot { background: var(--bubble); color: var(--ink); border-bottom-left-radius: 6px; }
-  .msg.bot b { font-weight: 600; }
-  .trace {
-    font-size: 12px; letter-spacing: -0.12px; color: var(--muted);
-    margin: 0 0 16px 6px; font-variant-numeric: tabular-nums;
-  }
-  .trace b { font-weight: 400; color: var(--ink-80); }
+  .trace b { color: var(--muted); font-weight: 400; }
 
   .composer {
-    display: flex; align-items: center; gap: 10px; margin-top: 10px;
-    border: 1px solid var(--hairline); border-radius: var(--pill);
-    padding: 10px 10px 10px 18px; color: var(--muted); font-size: 17px;
+    display: flex; gap: 8px; align-items: center;
+    border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px;
+    color: var(--dim); font-size: 13px;
   }
   .composer .send {
-    margin-left: auto; background: var(--blue); color: #fff;
-    width: 32px; height: 32px; border-radius: 50%;
-    display: grid; place-items: center; font-size: 14px;
+    margin-left: auto; background: #ece7dc; color: #1a1815;
+    padding: 5px 12px; border-radius: 8px; font-size: 12px; font-weight: 500;
   }
 
-  /* Móvil */
+  .chips { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
+  .chip { border: 1px solid var(--line); border-radius: 8px; padding: 5px 9px; font-size: 12px; color: var(--muted); }
+
+  /* Phones */
   .phone {
-    border: 1px solid var(--hairline); border-radius: 40px;
-    background: var(--surface); padding: 10px;
+    border: 1px solid var(--line); border-radius: 26px; background: var(--frame);
+    padding: 10px; box-shadow: 0 18px 40px -30px #000;
   }
-  .screen { border-radius: 32px; overflow: hidden; border: 1px solid var(--hairline); }
-  .screen .bar { height: 38px; padding: 0 16px; }
-  .screen .body { padding: 26px 20px 16px; }
-  .screen .hero { font-size: 40px; letter-spacing: -0.6px; }
-  .screen .lead { font-size: 17px; letter-spacing: -0.374px; }
-  .screen .section-title { font-size: 20px; margin-bottom: 12px; }
-  .screen .row { grid-template-columns: 1fr auto; gap: 8px; padding: 12px 0; }
+  .screen { border-radius: 18px; overflow: hidden; border: 1px solid var(--line-soft); }
+  .screen .body { padding: 20px 16px 16px; }
+  .screen .total { font-size: 38px; }
+  .screen .bar { padding: 12px 14px; }
+  .screen .nav { display: none; }
+  .screen .row { grid-template-columns: 1fr auto; gap: 6px; }
   .screen .row .date { display: none; }
-  .screen .row .who { font-size: 15px; }
-  .screen .row .who small { font-size: 13px; }
-  .screen .row .amount { font-size: 15px; }
-  .screen .cat { padding: 10px 0; }
-  .screen .cat .name, .screen .cat .value { font-size: 15px; }
-  .screen .msg { max-width: 88%; font-size: 15px; }
-  .screen .composer { font-size: 15px; padding: 7px 7px 7px 14px; }
+  .screen .msg { max-width: 92%; }
 
   .tabbar {
-    display: flex; border-top: 1px solid var(--hairline);
-    background: color-mix(in srgb, var(--surface) 72%, transparent);
-    backdrop-filter: blur(20px) saturate(180%);
+    display: flex; border-top: 1px solid var(--line); background: #121110;
   }
   .tabbar div {
-    flex: 1; text-align: center; padding: 8px 0 12px;
-    font-size: 10px; letter-spacing: -0.08px; color: var(--muted);
+    flex: 1; text-align: center; padding: 9px 0 12px;
+    font-size: 10.5px; color: var(--dim); letter-spacing: 0.02em;
   }
-  .tabbar div.on { color: var(--blue); }
-  .tabbar i { display: block; font-style: normal; font-size: 15px; margin-bottom: 4px; }
+  .tabbar div.on { color: var(--text); }
+  .tabbar i { display: block; font-style: normal; font-size: 14px; margin-bottom: 3px; opacity: 0.8; }
 
-  /* Nota final */
   .note {
-    background: var(--parchment); border-radius: var(--r-lg);
-    padding: 28px 30px; color: var(--muted);
-    font-size: 17px; letter-spacing: -0.374px; line-height: 1.47;
+    border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px;
+    color: var(--muted); font-size: 13px; margin-top: 8px;
   }
-  .note b { color: var(--ink); font-weight: 600; }
+  .note b { color: var(--text); font-weight: 500; }
 
-  @media (max-width: 900px) {
+  @media (max-width: 860px) {
     .pair, .phones { grid-template-columns: 1fr; }
-    .wrap { padding: 56px 18px 80px; }
-    h1 { font-size: 40px; }
-    .intro p { font-size: 19px; }
-    .body { padding: 28px 20px 22px; }
-    .hero { font-size: 40px; }
-    .row { grid-template-columns: 1fr auto; }
-    .row .date { display: none; }
+    .total { font-size: 42px; }
   }
 </style>
 </head>
@@ -281,51 +168,35 @@
 <div class="wrap">
 
   <div class="intro">
-    <div class="eyebrow">WaladOS · maqueta</div>
+    <div class="kicker">WaladOS · maqueta</div>
     <h1>Tu casa, en orden.</h1>
-    <p>Cuatro pantallas con datos inventados. Referencia: <strong>Apple</strong>. Tipografía grande, una sola acción azul y el resto en gris.</p>
+    <p>Cuatro pantallas con datos inventados. El aspecto es el que voy a aplicar a la app; la lógica de debajo ya está escrita.</p>
   </div>
 
-  <!-- Inicio -->
   <section class="shot">
-    <p class="label">Inicio · escritorio</p>
+    <h2>Inicio · escritorio</h2>
     <div class="frame">
       <div class="bar">
-        <span class="mark">WaladOS</span>
-        <nav class="nav"><span class="on">Inicio</span><span>Contactos</span><span>Gastos</span><span>Chatcerbero</span></nav>
+        <div class="brand"><small>WaladOS</small><strong>Casa Sánchez</strong></div>
+        <div class="nav"><span class="on">Inicio</span><span>Contactos</span><span>Gastos</span><span>Chatcerbero</span></div>
       </div>
       <div class="body">
-        <div class="kicker">Casa Sánchez · Diciembre 2026</div>
-        <p class="hero">1.284,60 €</p>
-        <p class="lead">31 movimientos. <b>112 € menos</b> que en noviembre.</p>
+        <div class="month">Diciembre 2026</div>
+        <div class="total">1.284,60 €</div>
+        <div class="delta">31 movimientos · <em>112 € menos</em> que en noviembre</div>
 
-        <div class="divider"></div>
+        <div class="rule"></div>
 
-        <h2 class="section-title">Dónde se va el dinero</h2>
-        <div class="cat">
-          <div class="line"><span class="name">Hipoteca</span><span class="value">640,00 €</span></div>
-          <div class="meter"><i style="width:62%"></i></div>
-        </div>
-        <div class="cat">
-          <div class="line"><span class="name">Supermercado</span><span class="value">412,35 €</span></div>
-          <div class="meter"><i style="width:40%"></i></div>
-        </div>
-        <div class="cat">
-          <div class="line"><span class="name">Seguros</span><span class="value">143,65 €</span></div>
-          <div class="meter"><i style="width:14%"></i></div>
-        </div>
-        <div class="cat">
-          <div class="line"><span class="name">Luz</span><span class="value">92,40 €</span></div>
-          <div class="meter"><i class="hot" style="width:9%"></i></div>
-        </div>
-        <div class="cat">
-          <div class="line"><span class="name">Comunidad</span><span class="value">78,00 €</span></div>
-          <div class="meter"><i style="width:7%"></i></div>
-        </div>
+        <div class="subhead">Dónde se va el dinero</div>
+        <div class="cat"><span class="name">Hipoteca</span><span class="value">640,00 €</span><div class="meter"><i style="width:62%"></i></div></div>
+        <div class="cat"><span class="name">Supermercado</span><span class="value">412,35 €</span><div class="meter"><i style="width:40%"></i></div></div>
+        <div class="cat"><span class="name">Seguros</span><span class="value">143,65 €</span><div class="meter"><i style="width:14%"></i></div></div>
+        <div class="cat"><span class="name">Luz</span><span class="value">92,40 €</span><div class="meter"><i class="hot" style="width:9%"></i></div></div>
+        <div class="cat"><span class="name">Comunidad</span><span class="value">78,00 €</span><div class="meter"><i style="width:7%"></i></div></div>
 
-        <div class="divider"></div>
+        <div class="rule"></div>
 
-        <h2 class="section-title">Lo que viene</h2>
+        <div class="subhead">Lo que viene</div>
         <div class="due"><span>Comunidad · 15 dic</span><span>78,00 €</span></div>
         <div class="due"><span>Seguro del hogar · 22 dic</span><span>143,65 €</span></div>
         <div class="due"><span>Cuota del gimnasio · 28 dic</span><span>32,00 €</span></div>
@@ -333,24 +204,23 @@
     </div>
   </section>
 
-  <!-- Gastos -->
   <section class="shot">
-    <p class="label">Gastos · escritorio</p>
+    <h2>Gastos · escritorio</h2>
     <div class="frame">
       <div class="bar">
-        <span class="mark">WaladOS</span>
-        <nav class="nav"><span>Inicio</span><span>Contactos</span><span class="on">Gastos</span><span>Chatcerbero</span></nav>
+        <div class="brand"><small>WaladOS</small><strong>Casa Sánchez</strong></div>
+        <div class="nav"><span>Inicio</span><span>Contactos</span><span class="on">Gastos</span><span>Chatcerbero</span></div>
       </div>
       <div class="body">
-        <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:26px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px">
           <div>
-            <div class="kicker">Casa Sánchez · Diciembre 2026</div>
-            <p class="hero" style="font-size:44px;margin:0">1.284,60 €</p>
+            <div class="month">Diciembre 2026</div>
+            <div class="total" style="font-size:38px;margin:6px 0 0">1.284,60 €</div>
           </div>
-          <span class="pill">Añadir gasto</span>
+          <div class="chip">Añadir gasto</div>
         </div>
 
-        <div class="row"><span class="date">03 dic</span><span class="who">Iberdrola<small>luz · leída del PDF</small></span><span class="amount">92,40 €</span></div>
+        <div class="row"><span class="date">03 dic</span><span class="who">Iberdrola<small>luz · factura leída del PDF</small></span><span class="amount">92,40 €</span></div>
         <div class="row"><span class="date">02 dic</span><span class="who">Mercadona<small>supermercado</small></span><span class="amount">84,12 €</span></div>
         <div class="row"><span class="date">01 dic</span><span class="who">Comunidad<small>recibo mensual</small></span><span class="amount">78,00 €</span></div>
         <div class="row"><span class="date">28 nov</span><span class="who">Repsol<small>gasolina</small></span><span class="amount">61,20 €</span></div>
@@ -359,55 +229,44 @@
     </div>
   </section>
 
-  <!-- Chat -->
   <section class="shot">
-    <p class="label">Chatcerbero · escritorio</p>
+    <h2>Chatcerbero</h2>
     <div class="frame">
       <div class="bar">
-        <span class="mark">WaladOS</span>
-        <nav class="nav"><span>Inicio</span><span>Contactos</span><span>Gastos</span><span class="on">Chatcerbero</span></nav>
+        <div class="brand"><small>WaladOS</small><strong>Casa Sánchez</strong></div>
+        <div class="nav"><span>Inicio</span><span>Contactos</span><span>Gastos</span><span class="on">Chatcerbero</span></div>
       </div>
-      <div class="body" style="min-height:420px">
-        <div class="chips"><span class="chip">openai · gpt-4o-mini</span><span class="chip">Cambiar</span></div>
+      <div class="body" style="min-height:360px">
+        <div class="chips"><span class="chip">openai · gpt-4o-mini</span><span class="chip">cambiar</span></div>
 
         <div class="msg me">¿Cuánto llevo en luz este año?</div>
-        <div class="trace">consultó <b>resumen_gastos</b> · categoría luz, desde 01/01</div>
-        <div class="msg bot"><b>412,80 €</b> en 11 facturas. La más alta fue julio, 78,30 €; la más baja enero, 21,45 €. Media de 37,53 € al mes.</div>
+        <div class="trace">consulta <b>resumen_gastos</b>(categoría: luz, desde 01/01)</div>
+        <div class="msg bot"><strong>412,80 €</strong> en 11 facturas. La más alta fue julio, 78,30 €; la más baja enero, 21,45 €. Media de 37,53 € al mes.</div>
 
         <div class="msg me">Y el fontanero cómo se llamaba</div>
-        <div class="trace">consultó <b>buscar_contactos</b> · fontanero</div>
-        <div class="msg bot">Manuel Ortega, 612 345 678. Vino en marzo por la fuga del baño y cobró 85 €. Tiene la nota «prefiere llamadas».</div>
+        <div class="trace">consulta <b>buscar_contactos</b>(texto: fontanero)</div>
+        <div class="msg bot">Manuel Ortega, 612 345 678. Vino en marzo por la fuga del baño y cobró 85 €. Tiene la nota "prefiere llamadas".</div>
 
-        <div class="composer"><span>Pregúntale lo que sea de casa…</span><span class="send">↑</span></div>
+        <div class="composer"><span>Pregúntale lo que sea de casa…</span><span class="send">Enviar</span></div>
       </div>
     </div>
   </section>
 
-  <!-- Móvil -->
   <section class="shot">
-    <p class="label">Móvil</p>
+    <h2>Móvil</h2>
     <div class="phones">
 
       <div class="phone">
         <div class="screen">
-          <div class="bar"><span class="mark">WaladOS</span></div>
+          <div class="bar"><div class="brand"><small>WaladOS</small><strong>Casa Sánchez</strong></div></div>
           <div class="body">
-            <div class="kicker">Diciembre 2026</div>
-            <p class="hero">1.284,60 €</p>
-            <p class="lead">31 movimientos</p>
-            <div class="divider" style="margin:24px 0 18px"></div>
-            <div class="cat">
-              <div class="line"><span class="name">Hipoteca</span><span class="value">640,00</span></div>
-              <div class="meter"><i style="width:62%"></i></div>
-            </div>
-            <div class="cat">
-              <div class="line"><span class="name">Supermercado</span><span class="value">412,35</span></div>
-              <div class="meter"><i style="width:40%"></i></div>
-            </div>
-            <div class="cat">
-              <div class="line"><span class="name">Luz</span><span class="value">92,40</span></div>
-              <div class="meter"><i class="hot" style="width:9%"></i></div>
-            </div>
+            <div class="month">Diciembre 2026</div>
+            <div class="total">1.284,60 €</div>
+            <div class="delta">31 movimientos</div>
+            <div class="rule" style="margin:18px 0"></div>
+            <div class="cat"><span class="name">Hipoteca</span><span class="value">640,00</span><div class="meter"><i style="width:62%"></i></div></div>
+            <div class="cat"><span class="name">Supermercado</span><span class="value">412,35</span><div class="meter"><i style="width:40%"></i></div></div>
+            <div class="cat"><span class="name">Luz</span><span class="value">92,40</span><div class="meter"><i class="hot" style="width:9%"></i></div></div>
           </div>
           <div class="tabbar"><div class="on"><i>◉</i>Inicio</div><div><i>☎</i>Contactos</div><div><i>€</i>Gastos</div><div><i>✦</i>Chat</div></div>
         </div>
@@ -415,10 +274,8 @@
 
       <div class="phone">
         <div class="screen">
-          <div class="bar"><span class="mark">WaladOS</span></div>
+          <div class="bar"><div class="brand"><small>Contactos</small><strong>5 personas</strong></div></div>
           <div class="body" style="padding-bottom:8px">
-            <div class="kicker">Contactos</div>
-            <h2 class="section-title">5 personas</h2>
             <div class="row"><span class="who">Manuel Ortega<small>fontanero · 612 345 678</small></span></div>
             <div class="row"><span class="who">Pepe Ruiz<small>jardinería · 654 123 987</small></span></div>
             <div class="row"><span class="who">Luz Ferrer<small>limpieza · 699 002 114</small></span></div>
@@ -431,12 +288,11 @@
 
       <div class="phone">
         <div class="screen">
-          <div class="bar"><span class="mark">WaladOS</span></div>
+          <div class="bar"><div class="brand"><small>Chatcerbero</small><strong>openai · gpt-4o-mini</strong></div></div>
           <div class="body" style="padding-bottom:8px">
-            <div class="chips"><span class="chip">openai · gpt-4o-mini</span></div>
             <div class="msg me">Apunta 42,50 de jardinería a Pepe</div>
-            <div class="trace">consultó <b>crear_gasto</b> · Pepe Ruiz, 42,50 €</div>
-            <div class="msg bot">Apunta <b>42,50 €</b> a Pepe Ruiz, jardinería, hoy. ¿Lo guardo?</div>
+            <div class="trace">consulta <b>crear_gasto</b>(proveedor: Pepe Ruiz, 42,50 €)</div>
+            <div class="msg bot">Apunta <strong>42,50 €</strong> a Pepe Ruiz en jardinería, hoy. ¿Lo guardo?</div>
             <div class="msg me">Sí</div>
             <div class="msg bot">Guardado.</div>
           </div>
@@ -448,7 +304,7 @@
   </section>
 
   <div class="note">
-    <b>Qué se tomó de Apple.</b> La barra negra de 44 px con enlaces de 12 px. El titular grande con peso 600 y el espaciado cerrado. El azul de acción, uno solo, en forma de píldora. Las líneas de 1 px en vez de sombras. Y en el chat, burbujas azules para ti y grises para la app, que es lo que ya sabe leer tu cabeza.
+    <b>Cómo leerla.</b> El número del mes manda en la pantalla; el resto son filas separadas por líneas finas, sin tarjetas ni sombras. La única nota de color es el acento terracota, y solo aparece cuando un dato se sale de lo normal. En el chat, cada respuesta lleva debajo la herramienta que usó: así ves por qué sabe lo que dice.
   </div>
 
 </div>
