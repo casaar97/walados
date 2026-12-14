@@ -18,7 +18,11 @@ export default function Login() {
     const action =
       mode === "signin"
         ? supabase.auth.signInWithPassword({ email, password })
-        : supabase.auth.signUp({ email, password });
+        : supabase.auth.signUp({
+            email,
+            password,
+            options: { emailRedirectTo: `${window.location.origin}/` },
+          });
 
     const { error, data } = await action;
     setBusy(false);

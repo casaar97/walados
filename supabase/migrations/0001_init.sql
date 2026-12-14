@@ -11,7 +11,7 @@ create extension if not exists pgcrypto;
 create table public.households (
   id          uuid primary key default gen_random_uuid(),
   name        text not null default 'Mi casa',
-  invite_code text not null unique default encode(gen_random_bytes(4), 'hex'),
+  invite_code text not null unique default left(replace(gen_random_uuid()::text, '-', ''), 10),
   created_at  timestamptz not null default now()
 );
 
